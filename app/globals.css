@@ -22,5 +22,82 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid #fb7185;
+  outline-offset: 2px;
+}
+
+/* ─── Global typography scale-up ────────────────────────────────────────────
+   Unlayered CSS rules take precedence over Tailwind's @layer utilities,
+   so these override text-* utility classes on semantic heading elements.
+   Subtitles / descriptions / metadata keep their original sizes.           */
+
+h1 {
+  font-size: 2.25rem;   /* text-4xl — up from typical text-2xl on page titles */
+  line-height: 2.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;    /* text-2xl — up from typical text-base/text-sm in section headings */
+  line-height: 2rem;
+}
+
+/* Form labels — text-sm (0.875rem) → ~1.125rem ≈ text-lg */
+label {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+/* ─── Form element text visibility ──────────────────────────────────────────
+   Force dark text on all native form elements so typed input is always
+   readable against white/light backgrounds, regardless of system theme.    */
+input,
+textarea,
+select {
+  color: #111111 !important;
+  background-color: #ffffff;
+}
+
+/* ─── Print styles for clinical report ──────────────────────────────────────
+   Only the ReportDisplay card prints. Everything else is hidden.             */
+
+@page {
+  size: letter;
+  margin: 0.4in;
+}
+
+@media print {
+  /* Hide nav, sidebar, and Tailwind print:hidden elements */
+  nav,
+  aside,
+  [data-sidebar] {
+    display: none !important;
+  }
+
+  /* Hide everything marked for print suppression */
+  .print-hide {
+    display: none !important;
+  }
+
+  /* Tighten padding inside the report card for print */
+  .report-print-card {
+    padding: 12px !important;
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb !important;
+  }
+
+  /* Keep the report card and timeline chart intact across pages */
+  .report-chart-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Supporting charts start on a new page if they are shown */
+  .supporting-charts {
+    page-break-before: always;
+    break-before: page;
+  }
 }
